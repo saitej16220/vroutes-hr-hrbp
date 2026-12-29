@@ -12,27 +12,21 @@ interface ServiceCardAccordionProps {
 }
 
 export function ServiceCardAccordion({ areas }: ServiceCardAccordionProps) {
-  const [openIds, setOpenIds] = useState<Record<string, boolean>>({});
-
-  const allExpanded = areas.every((area) => openIds[area.id]);
+  const [openId, setOpenId] = useState<string | null>(null);
+  const [expandedAll, setExpandedAll] = useState(false);
 
   const toggleItem = (id: string) => {
-    setOpenIds((prev) => ({
-      ...prev,
-      [id]: !prev[id],
-    }));
+    if (expandedAll) {
+      setExpandedAll(false);
+      setOpenId(id);
+      return;
+    }
+    setOpenId((prev) => (prev === id ? null : id));
   };
 
   const toggleAll = () => {
-    if (allExpanded) {
-      setOpenIds({});
-    } else {
-      const next: Record<string, boolean> = {};
-      for (const area of areas) {
-        next[area.id] = true;
-      }
-      setOpenIds(next);
-    }
+    setExpandedAll((prev) => !prev);
+    setOpenId(null);
   };
 
   return (
@@ -46,23 +40,27 @@ export function ServiceCardAccordion({ areas }: ServiceCardAccordionProps) {
           onClick={toggleAll}
           className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#0066FF] transition-all duration-200 hover:scale-[1.02] hover:border-[#0066FF]/40 hover:bg-[#F4F8FF] hover:shadow-xs cursor-pointer"
         >
-          {allExpanded ? "Collapse All" : "Expand All 8 Services"}
+          {expandedAll ? "Collapse All" : "Expand All 8 Services"}
         </button>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+      <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-2">
         {areas.map((area, idx) => {
-          const isOpen = Boolean(openIds[area.id]);
+          const isOpen = expandedAll || openId === area.id;
           const panelId = `service-panel-${area.id}`;
           const triggerId = `service-trigger-${area.id}`;
-          // Remove redundant "1. " prefix since we display the "01" number badge
+          // Keep only the "01" badge, strip any leading "1. " from the title
           const cleanTitle = area.title.replace(/^\d+\.\s*/, "");
 
           return (
-            <Reveal key={area.id} delayMs={(idx % 2) * 80}>
+            <Reveal
+              key={area.id}
+              delayMs={(idx % 2) * 80}
+              className="self-start h-fit"
+            >
               <Card
                 className={cn(
-                  "group card-lift overflow-hidden",
+                  "group card-lift self-start h-fit overflow-hidden",
                   isOpen
                     ? "border-[#0066FF]/35 shadow-[0_12px_32px_-12px_rgba(0,102,255,0.14)]"
                     : "hover:border-[#0AB5FF]"
