@@ -129,6 +129,87 @@ div[id] {
   transform: scale(1.08);
 }
 
+/* Hero 3-circle Venn diagram animations (transform & opacity only) */
+@keyframes vennEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes vennFloatA {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes vennFloatB {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+@keyframes vennFloatC {
+  0%,
+  100% {
+    transform: translateY(-3px);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+@keyframes hrbpPulseRing {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.24);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.24);
+    opacity: 0;
+  }
+}
+
+.venn-enter {
+  animation: vennEnter 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.venn-float-a {
+  animation: vennFloatA 6.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.venn-float-b {
+  animation: vennFloatB 7.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.venn-float-c {
+  animation: vennFloatC 8.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.hrbp-pulse-ring {
+  animation: hrbpPulseRing 3s ease-out infinite;
+  will-change: transform, opacity;
+}
+
 /* Process connector line draw on scroll */
 .process-line-fill {
   transform: scaleX(0);

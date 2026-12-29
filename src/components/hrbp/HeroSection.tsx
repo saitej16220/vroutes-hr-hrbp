@@ -1,7 +1,8 @@
 import React from "react";
-import { ArrowRight, Building2, Layers, Users } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { Expander } from "@/components/ui/expander";
+import { HeroVennDiagram } from "@/components/hrbp/HeroVennDiagram";
 import { cn } from "@/lib/utils";
 
 const QUICK_CHIPS = [
@@ -179,51 +180,9 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* Right Column: Three Overlapping Translucent Blue/Cyan Circles Diagram */}
+          {/* Right Column: Interactive Three Overlapping Circles Diagram */}
           <div className="lg:col-span-5 flex justify-center">
-            <div
-              className="hero-reveal hero-float relative w-full max-w-[380px] aspect-square"
-              style={{ animationDelay: "220ms" }}
-              aria-label="HRBP alignment diagram connecting Business priorities, People, and Organisational effectiveness"
-            >
-              {/* Top circle: Business priorities */}
-              <div className="absolute top-2 left-1/2 -translate-x-1/2 flex h-[56%] w-[56%] flex-col items-center justify-start rounded-full border border-[#0066FF]/25 bg-[#0066FF]/12 pt-8 text-center backdrop-blur-[2px]">
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#0066FF] shadow-xs">
-                  <Building2 className="h-4 w-4" aria-hidden="true" />
-                </span>
-                <p className="mt-2 max-w-[120px] text-xs font-semibold leading-tight text-[#0B1220] sm:text-sm">
-                  Business priorities
-                </p>
-              </div>
-
-              {/* Bottom-left circle: People */}
-              <div className="absolute bottom-4 left-2 flex h-[56%] w-[56%] flex-col items-start justify-end rounded-full border border-[#0AB5FF]/30 bg-[#0AB5FF]/15 pb-9 pl-7 text-left backdrop-blur-[2px]">
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#0AB5FF] shadow-xs">
-                  <Users className="h-4 w-4" aria-hidden="true" />
-                </span>
-                <p className="mt-2 text-xs font-semibold leading-tight text-[#0B1220] sm:text-sm">
-                  People
-                </p>
-              </div>
-
-              {/* Bottom-right circle: Organisational effectiveness */}
-              <div className="absolute bottom-4 right-2 flex h-[56%] w-[56%] flex-col items-end justify-end rounded-full border border-[#38E1FF]/45 bg-[#38E1FF]/20 pb-8 pr-6 text-right backdrop-blur-[2px]">
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#0066FF] shadow-xs">
-                  <Layers className="h-4 w-4" aria-hidden="true" />
-                </span>
-                <p className="mt-2 max-w-[120px] text-xs font-semibold leading-tight text-[#0B1220] sm:text-sm">
-                  Organisational effectiveness
-                </p>
-              </div>
-
-              {/* Center Badge: Your HRBP */}
-              <div className="absolute top-[55%] left-1/2 -translate-x-1/2 -translate-y-1/2 flex h-24 w-24 sm:h-28 sm:w-28 flex-col items-center justify-center rounded-full bg-gradient-to-br from-[#0066FF] to-[#0AB5FF] text-white shadow-[0_14px_34px_-8px_rgba(0,102,255,0.45)] ring-4 ring-white">
-                <Users className="h-5 w-5 text-[#38E1FF] mb-1" aria-hidden="true" />
-                <span className="text-xs font-bold tracking-tight sm:text-sm">
-                  Your HRBP
-                </span>
-              </div>
-            </div>
+            <HeroVennDiagram />
           </div>
         </div>
       </div>

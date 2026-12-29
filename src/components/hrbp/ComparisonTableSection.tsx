@@ -66,10 +66,10 @@ export function ComparisonTableSection() {
                     <tr
                       key={row.service}
                       className={cn(
-                        "transition-colors",
+                        "transition-colors duration-200 border-l-2",
                         row.isHighlighted
-                          ? "bg-[#EEF5FF]/70"
-                          : "bg-white hover:bg-[#F8FAFC]"
+                          ? "bg-[#EEF5FF]/70 border-l-[#0066FF] hover:bg-[#DCEBFF]/60"
+                          : "bg-white border-l-transparent hover:bg-[#F4F8FF] hover:border-l-[#0AB5FF]"
                       )}
                     >
                       <td className="px-4 py-3.5 align-top sm:w-[24%]">

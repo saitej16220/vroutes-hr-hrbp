@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Expander } from "@/components/ui/expander";
@@ -12,8 +12,49 @@ import {
   PROCESS_STEPS,
   WORKING_QUADRANTS,
 } from "@/data/hrbp-content";
+import { cn } from "@/lib/utils";
 
 export function ProcessStepsSection() {
+  const stepRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const [activeSteps, setActiveSteps] = useState<Record<number, boolean>>({});
+
+  useEffect(() => {
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (prefersReduced || typeof IntersectionObserver === "undefined") {
+      const id = requestAnimationFrame(() =>
+        setActiveSteps({ 0: true, 1: true, 2: true, 3: true, 4: true })
+      );
+      return () => cancelAnimationFrame(id);
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        setActiveSteps((prev) => {
+          let changed = false;
+          const next = { ...prev };
+          for (const entry of entries) {
+            const idx = Number((entry.target as HTMLElement).dataset.stepIndex);
+            if (entry.isIntersecting && !next[idx]) {
+              next[idx] = true;
+              changed = true;
+            }
+          }
+          return changed ? next : prev;
+        });
+      },
+      { threshold: 0.35, rootMargin: "0px 0px -40px 0px" }
+    );
+
+    stepRefs.current.forEach((el) => {
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section
       id="how-it-works"
@@ -43,14 +84,38 @@ export function ProcessStepsSection() {
           </div>
         </Reveal>
 
-        {/* 3-Column Grid: numbered light-blue circle badges + top border line per item */}
+        {/* 3-Column Grid: numbered light-blue circle badges + top border line per item, highlighted on scroll */}
         <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
           {PROCESS_STEPS.map((item, idx) => {
             const cleanTitle = item.title.replace(/^Step\s+\d+\s*[–-]\s*/, "");
+            const isActive = Boolean(activeSteps[idx]);
             return (
               <Reveal key={item.step} delayMs={(idx % 3) * 80}>
-                <div className="group border-t-2 border-slate-200 pt-6 transition-colors duration-200 hover:border-[#0066FF]">
-                  <span className="card-badge-scale inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#EEF5FF] text-xs font-bold text-[#0066FF] ring-1 ring-[#0066FF]/15">
+                <div
+                  ref={(el) => {
+                    stepRefs.current[idx] = el;
+                  }}
+                  data-step-index={idx}
+                  className={cn(
+                    "group border-t-2 pt-6 transition-colors duration-500",
+                    isActive
+                      ? "border-[#0066FF]"
+                      : "border-slate-200 hover:border-[#0AB5FF]"
+                  )}
+                >
+                  <span
+                    className={cn(
+                      "card-badge-scale inline-flex h-10 w-10 items-center justify-center rounded-full text-xs font-bold ring-1 transition-all duration-500",
+                      isActive
+                        ? "bg-[#0066FF] text-white ring-[#0066FF]/30 shadow-[0_6px_16px_-4px_rgba(0,102,255,0.4)]"
+                        : "bg-[#EEF5FF] text-[#0066FF] ring-[#0066FF]/15"
+                    )}
+                    style={
+                      isActive
+                        ? { transitionDelay: `${(idx % 3) * 100}ms` }
+                        : undefined
+                    }
+                  >
                     0{idx + 1}
                   </span>
                   <h3 className="mt-4 text-base font-bold leading-snug text-[#0B1220] sm:text-lg">

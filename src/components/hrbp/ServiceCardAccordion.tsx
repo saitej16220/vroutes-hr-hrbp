@@ -101,10 +101,10 @@ export function ServiceCardAccordion({ areas }: ServiceCardAccordionProps) {
                   <div className="flex w-full items-center justify-between">
                     <span
                       className={cn(
-                        "card-badge-scale flex h-11 w-11 items-center justify-center rounded-2xl transition-colors",
+                        "card-badge-scale flex h-11 w-11 items-center justify-center rounded-2xl transition-colors duration-200",
                         isOpen
                           ? "bg-[#0066FF] text-white"
-                          : "bg-gradient-to-br from-[#0066FF]/10 to-[#38E1FF]/20 text-[#0066FF]"
+                          : "bg-gradient-to-br from-[#0066FF]/10 to-[#38E1FF]/20 text-[#0066FF] group-hover:from-[#0066FF] group-hover:to-[#0AB5FF] group-hover:text-white"
                       )}
                     >
                       <Icon className="h-5 w-5" aria-hidden="true" />

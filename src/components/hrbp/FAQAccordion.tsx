@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { Plus } from "lucide-react";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/hrbp/SectionHeading";
 import { HRBP_FAQS } from "@/data/hrbp-content";
@@ -81,10 +81,10 @@ export function FAQAccordion() {
                     aria-hidden="true"
                     className={cn(
                       "flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#EEF5FF] text-[#0066FF] transition-all duration-300",
-                      isOpen && "rotate-180 bg-[#0066FF] text-white"
+                      isOpen && "rotate-45 bg-[#0066FF] text-white"
                     )}
                   >
-                    <ChevronDown className="h-4 w-4" />
+                    <Plus className="h-4 w-4" />
                   </span>
                 </button>
 

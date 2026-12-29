@@ -39,14 +39,23 @@ export function VroutesLogo({ dark = false }: { dark?: boolean }) {
 export function SiteHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 8);
+      const y = window.scrollY;
+      setScrolled(y > 8);
+      const max =
+        document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(max > 0 ? Math.min(1, Math.max(0, y / max)) : 0);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   return (
@@ -58,6 +67,16 @@ export function SiteHeader() {
           : "border-slate-200/80 shadow-none"
       )}
     >
+      {/* Top scroll progress bar in brand blue */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 left-0 right-0 h-[3px] bg-transparent overflow-hidden"
+      >
+        <div
+          className="h-full w-full origin-left bg-gradient-to-r from-[#0066FF] via-[#0AB5FF] to-[#38E1FF] will-change-transform"
+          style={{ transform: `scaleX(${progress})` }}
+        />
+      </div>
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:h-[74px] lg:px-8">
         <Link
           href="/hr-business-partner-services/"
