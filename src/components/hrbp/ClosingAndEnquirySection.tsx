@@ -1,6 +1,7 @@
 import React from "react";
 import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { Reveal } from "@/components/ui/reveal";
 import { buttonVariants } from "@/components/ui/button";
 import { EnquiryForm } from "@/components/hrbp/EnquiryForm";
 import { cn } from "@/lib/utils";
@@ -15,7 +16,7 @@ export function ClosingAndEnquirySection() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
           {/* Closing CTA Copy */}
-          <div className="lg:col-span-6">
+          <Reveal className="lg:col-span-6">
             <Badge variant="brand" className="mb-3">
               Get Started
             </Badge>
@@ -77,7 +78,7 @@ export function ClosingAndEnquirySection() {
             </div>
 
             <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-[#F8FAFC] p-3.5">
+              <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-[#F8FAFC] p-3.5 transition-colors hover:border-[#0AB5FF]">
                 <Mail
                   className="h-4 w-4 shrink-0 text-[#0066FF]"
                   aria-hidden="true"
@@ -89,7 +90,7 @@ export function ClosingAndEnquirySection() {
                   business@vrouteshr.com
                 </a>
               </div>
-              <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-[#F8FAFC] p-3.5">
+              <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-[#F8FAFC] p-3.5 transition-colors hover:border-[#0AB5FF]">
                 <Phone
                   className="h-4 w-4 shrink-0 text-[#0066FF]"
                   aria-hidden="true"
@@ -101,7 +102,7 @@ export function ClosingAndEnquirySection() {
                   +91 934-644-3353
                 </a>
               </div>
-              <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-[#F8FAFC] p-3.5 sm:col-span-2">
+              <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-[#F8FAFC] p-3.5 sm:col-span-2 transition-colors hover:border-[#0AB5FF]">
                 <MapPin
                   className="h-4 w-4 shrink-0 text-[#0066FF]"
                   aria-hidden="true"
@@ -111,11 +112,11 @@ export function ClosingAndEnquirySection() {
                 </span>
               </div>
             </div>
-          </div>
+          </Reveal>
 
-          <div className="lg:col-span-6">
+          <Reveal delayMs={80} className="lg:col-span-6">
             <EnquiryForm />
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

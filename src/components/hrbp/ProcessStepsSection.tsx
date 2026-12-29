@@ -1,7 +1,10 @@
-import React from "react";
+"use client";
+
+import React, { useEffect, useRef, useState } from "react";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Expander } from "@/components/ui/expander";
+import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/hrbp/SectionHeading";
 import {
   GOVERNANCE_ITEMS,
@@ -9,8 +12,42 @@ import {
   PROCESS_STEPS,
   WORKING_QUADRANTS,
 } from "@/data/hrbp-content";
+import { cn } from "@/lib/utils";
 
 export function ProcessStepsSection() {
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const [lineActive, setLineActive] = useState(false);
+
+  useEffect(() => {
+    const el = timelineRef.current;
+    if (!el) return;
+
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (prefersReduced || typeof IntersectionObserver === "undefined") {
+      const id = requestAnimationFrame(() => setLineActive(true));
+      return () => cancelAnimationFrame(id);
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setLineActive(true);
+            observer.disconnect();
+            break;
+          }
+        }
+      },
+      { threshold: 0.2 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section
       id="how-it-works"
@@ -18,51 +55,84 @@ export function ProcessStepsSection() {
       className="bg-white py-12 sm:py-16 border-b border-slate-200/70"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <SectionHeading
-            eyebrow="How It Works"
-            id="how-it-works-h2"
-            title="A Structured Approach to HR Business Partnering"
-            subtitle="Understanding Your Business Before Recommending HR Interventions"
-            description="Our HR Business Partnering engagement begins with understanding the organisation, its business priorities and its existing people practices. This helps ensure that our recommendations are relevant to the organisation rather than based on standard HR templates."
-          />
-          <a
-            href="#enquiry-form"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0066FF] hover:underline shrink-0"
-          >
-            Start Step 1
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </a>
-        </div>
-
-        {/* 5-Step Numbered Timeline */}
-        <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-5">
-          {PROCESS_STEPS.map((item, idx) => (
-            <Card
-              key={item.step}
-              className="flex flex-col p-5 bg-[#F8FAFC] border-slate-200/90 hover:bg-white hover:border-[#0066FF]/35 transition-all"
+        <Reveal>
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <SectionHeading
+              eyebrow="How It Works"
+              id="how-it-works-h2"
+              title="A Structured Approach to HR Business Partnering"
+              subtitle="Understanding Your Business Before Recommending HR Interventions"
+              description="Our HR Business Partnering engagement begins with understanding the organisation, its business priorities and its existing people practices. This helps ensure that our recommendations are relevant to the organisation rather than based on standard HR templates."
+            />
+            <a
+              href="#enquiry-form"
+              className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[#0066FF] hover:underline shrink-0"
             >
-              <div className="flex items-center justify-between">
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#0066FF] text-xs font-bold text-white">
-                  0{idx + 1}
-                </span>
-                {idx < PROCESS_STEPS.length - 1 && (
-                  <span
-                    aria-hidden="true"
-                    className="hidden lg:inline-block text-xs font-semibold text-[#0AB5FF]"
-                  >
-                    →
-                  </span>
-                )}
-              </div>
-              <p className="mt-3.5 text-sm font-bold leading-snug text-[#0B1220]">
-                {item.title}
-              </p>
-              <p className="mt-2 text-xs leading-relaxed text-slate-600">
-                {item.description}
-              </p>
-            </Card>
-          ))}
+              Start Step 1
+              <ArrowRight
+                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                aria-hidden="true"
+              />
+            </a>
+          </div>
+        </Reveal>
+
+        {/* 5-Step Numbered Timeline with connecting progress line */}
+        <div ref={timelineRef} className="relative mt-8">
+          {/* Desktop horizontal connecting track & animated fill */}
+          <div
+            aria-hidden="true"
+            className="hidden lg:block absolute top-9 left-8 right-8 h-0.5 bg-slate-200 overflow-hidden rounded-full"
+          >
+            <div
+              data-active={lineActive ? "true" : "false"}
+              className="process-line-fill h-full w-full bg-gradient-to-r from-[#0066FF] via-[#0AB5FF] to-[#38E1FF]"
+            />
+          </div>
+
+          <div className="relative grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-5">
+            {PROCESS_STEPS.map((item, idx) => (
+              <Reveal key={item.step} delayMs={idx * 80} className="flex">
+                <Card className="group card-lift flex flex-col p-5 bg-[#F8FAFC] border-slate-200/90 hover:bg-white w-full">
+                  <div className="flex items-center justify-between">
+                    <span
+                      className={cn(
+                        "card-badge-scale relative z-10 inline-flex h-8 w-8 items-center justify-center rounded-xl text-xs font-bold text-white transition-colors duration-500",
+                        lineActive ? "bg-[#0066FF]" : "bg-slate-400"
+                      )}
+                      style={
+                        lineActive
+                          ? { transitionDelay: `${idx * 120}ms` }
+                          : undefined
+                      }
+                    >
+                      0{idx + 1}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        "h-2 w-2 rounded-full transition-all duration-500",
+                        lineActive
+                          ? "bg-[#0AB5FF] scale-100 opacity-100"
+                          : "bg-slate-300 scale-75 opacity-50"
+                      )}
+                      style={
+                        lineActive
+                          ? { transitionDelay: `${idx * 120 + 100}ms` }
+                          : undefined
+                      }
+                    />
+                  </div>
+                  <p className="mt-3.5 text-sm font-bold leading-snug text-[#0B1220]">
+                    {item.title}
+                  </p>
+                  <p className="mt-2 text-xs leading-relaxed text-slate-600">
+                    {item.description}
+                  </p>
+                </Card>
+              </Reveal>
+            ))}
+          </div>
         </div>
 
         {/* Governance, Working Cadence & Pre-Recommendation Review in Accordions */}
@@ -83,7 +153,7 @@ export function ProcessStepsSection() {
               </p>
               <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 {WORKING_QUADRANTS.map((quadrant) => (
-                  <Card key={quadrant.title} className="p-4 bg-white">
+                  <Card key={quadrant.title} className="card-lift p-4 bg-white">
                     <p className="text-sm font-bold text-[#0B1220]">
                       {quadrant.title}
                     </p>

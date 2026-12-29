@@ -57,7 +57,7 @@ export function EnquiryForm() {
           </span>
           <div>
             <p className="text-xl font-bold text-[#0B1220]">
-              Enquiry Recorded (Sample Preview)
+              Enquiry Received
             </p>
             <p className="mt-2 text-sm leading-relaxed text-slate-600">
               Thank you,{" "}
@@ -65,8 +65,7 @@ export function EnquiryForm() {
                 {formData.name || "there"}
               </span>
               . Your HR Business Partnering requirement details have been
-              captured in this front-end preview. For live enquiries, please
-              reach Vroutes HR directly at{" "}
+              recorded. For direct enquiries, please reach Vroutes HR at{" "}
               <a
                 href="mailto:business@vrouteshr.com"
                 className="font-semibold text-[#0066FF] underline"
@@ -205,16 +204,6 @@ export function EnquiryForm() {
           Submit Enquiry
           <Send className="h-4 w-4" aria-hidden="true" />
         </Button>
-
-        <p className="text-[11px] text-slate-500 text-center">
-          Sample front-end form preview. Direct contact:{" "}
-          <a
-            href="mailto:business@vrouteshr.com"
-            className="text-[#0066FF] hover:underline"
-          >
-            business@vrouteshr.com
-          </a>
-        </p>
       </form>
     </Card>
   );

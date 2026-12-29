@@ -3,6 +3,7 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { Expander } from "@/components/ui/expander";
+import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/hrbp/SectionHeading";
 import {
   CASE_STUDIES,
@@ -17,45 +18,52 @@ export function ExperienceAndCasesSection() {
       className="bg-white py-12 sm:py-16 border-b border-slate-200/70"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <SectionHeading
-            eyebrow="Experience & Business Context"
-            id="experience-h2"
-            title="Our Experience in Supporting Business and People Decisions"
-            subtitle="HR Expertise Across Different Business Environments"
-            description="Effective HR Business Partnering requires an understanding of how different organisations operate, manage their people and address workforce challenges. Our wider HR experience across industries and HR functions helps us approach business and people-related requirements with practical understanding."
-          />
-          <a
-            href="#enquiry-form"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0066FF] hover:underline shrink-0"
-          >
-            Discuss your context
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </a>
-        </div>
-
-        <p className="mt-4 text-sm font-medium text-[#0B1220]">
-          We believe HR recommendations should be practical, relevant to the
-          organisation and capable of being implemented within its business
-          environment.
-        </p>
-
-        {/* Application Chips */}
-        <div className="mt-5">
-          <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-            Depending on the engagement, our experience can be applied to:
-          </p>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {EXPERIENCE_APPLICATIONS.map((item) => (
-              <span
-                key={item}
-                className="inline-flex items-center rounded-full border border-slate-200 bg-[#F8FAFC] px-3.5 py-1.5 text-xs font-medium text-[#0B1220]"
-              >
-                {item}
-              </span>
-            ))}
+        <Reveal>
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <SectionHeading
+              eyebrow="Experience & Business Context"
+              id="experience-h2"
+              title="Our Experience in Supporting Business and People Decisions"
+              subtitle="HR Expertise Across Different Business Environments"
+              description="Effective HR Business Partnering requires an understanding of how different organisations operate, manage their people and address workforce challenges. Our wider HR experience across industries and HR functions helps us approach business and people-related requirements with practical understanding."
+            />
+            <a
+              href="#enquiry-form"
+              className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[#0066FF] hover:underline shrink-0"
+            >
+              Discuss your context
+              <ArrowRight
+                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                aria-hidden="true"
+              />
+            </a>
           </div>
-        </div>
+        </Reveal>
+
+        <Reveal delayMs={80}>
+          <p className="mt-4 text-sm font-medium text-[#0B1220]">
+            We believe HR recommendations should be practical, relevant to the
+            organisation and capable of being implemented within its business
+            environment.
+          </p>
+
+          {/* Application Chips */}
+          <div className="mt-5">
+            <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              Depending on the engagement, our experience can be applied to:
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {EXPERIENCE_APPLICATIONS.map((item) => (
+                <span
+                  key={item}
+                  className="inline-flex items-center rounded-full border border-slate-200 bg-[#F8FAFC] px-3.5 py-1.5 text-xs font-medium text-[#0B1220] transition-colors hover:border-[#0AB5FF] hover:bg-[#F4F8FF]"
+                >
+                  {item}
+                </span>
+              ))}
+            </div>
+          </div>
+        </Reveal>
 
         {/* Case Studies inside concise Expander (full content preserved in DOM) */}
         <div id="case-studies" className="mt-8 scroll-mt-24">
@@ -78,7 +86,7 @@ export function ExperienceAndCasesSection() {
               <div className="mt-5 grid grid-cols-1 gap-6 lg:grid-cols-2">
                 {CASE_STUDIES.map((cs) => (
                   <article key={cs.id} className="flex">
-                    <Card className="flex flex-col justify-between p-5 sm:p-6 bg-white w-full">
+                    <Card className="card-lift flex flex-col justify-between p-5 sm:p-6 bg-white w-full">
                       <div>
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <Badge variant="cyan">{cs.number}</Badge>

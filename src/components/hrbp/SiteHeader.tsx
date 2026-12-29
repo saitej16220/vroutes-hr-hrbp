@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { Menu, X, ArrowRight } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
@@ -15,9 +15,26 @@ const NAV_LINKS = [
 
 export function SiteHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 8);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
+    <header
+      className={cn(
+        "sticky top-0 z-50 w-full border-b bg-white/95 backdrop-blur-md transition-shadow duration-200",
+        scrolled
+          ? "border-slate-200 shadow-[0_8px_24px_-12px_rgba(11,18,32,0.12)]"
+          : "border-slate-200/80 shadow-none"
+      )}
+    >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:h-[72px] lg:px-8">
         {/* Wordmark Logo */}
         <Link
@@ -25,7 +42,7 @@ export function SiteHeader() {
           className="group inline-flex items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-[#0066FF] rounded-lg"
           aria-label="Vroutes HR Home"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#0066FF] to-[#0AB5FF] text-white shadow-sm shadow-[#0066FF]/25">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#0066FF] to-[#0AB5FF] text-white shadow-sm shadow-[#0066FF]/25 transition-transform duration-200 group-hover:scale-105">
             <svg
               viewBox="0 0 24 24"
               fill="none"
@@ -53,7 +70,10 @@ export function SiteHeader() {
         </Link>
 
         {/* Desktop Nav */}
-        <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-8">
+        <nav
+          aria-label="Primary Navigation"
+          className="hidden lg:flex items-center gap-8"
+        >
           {NAV_LINKS.map((item) => (
             <a
               key={item.label}
@@ -80,10 +100,12 @@ export function SiteHeader() {
 
           <button
             type="button"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-slate-700 hover:bg-[#F4F8FF] hover:text-[#0066FF] lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-slate-700 hover:bg-[#F4F8FF] hover:text-[#0066FF] lg:hidden cursor-pointer"
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation"
-            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-label={
+              mobileOpen ? "Close navigation menu" : "Open navigation menu"
+            }
             onClick={() => setMobileOpen((prev) => !prev)}
           >
             {mobileOpen ? (

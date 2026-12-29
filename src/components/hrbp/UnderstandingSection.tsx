@@ -2,6 +2,7 @@ import React from "react";
 import { ArrowRight } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Expander } from "@/components/ui/expander";
+import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/hrbp/SectionHeading";
 
 export function UnderstandingSection() {
@@ -14,7 +15,7 @@ export function UnderstandingSection() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
           {/* Left Column: Short Intro + Expander with full copy */}
-          <div className="lg:col-span-5">
+          <Reveal className="lg:col-span-5">
             <SectionHeading
               eyebrow="What HRBP Does"
               id="understanding-h2"
@@ -55,51 +56,61 @@ export function UnderstandingSection() {
             <div className="mt-6">
               <a
                 href="#services-scope"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0066FF] hover:underline"
+                className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[#0066FF] hover:underline"
               >
                 Explore our 8 HRBP service areas
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowRight
+                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
               </a>
             </div>
-          </div>
+          </Reveal>
 
           {/* Right Column: HR Operations vs HR Business Partnering Comparison Cards */}
           <div className="lg:col-span-7">
-            <h3 className="text-base font-bold text-[#0B1220] sm:text-lg">
-              HR Operations and HR Business Partnering – Understanding the
-              Difference
-            </h3>
+            <Reveal delayMs={80}>
+              <h3 className="text-base font-bold text-[#0B1220] sm:text-lg">
+                HR Operations and HR Business Partnering – Understanding the
+                Difference
+              </h3>
+            </Reveal>
 
             <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <Card className="p-5 bg-white border-slate-200">
-                <span className="inline-block rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600">
-                  Process &amp; Execution
-                </span>
-                <p className="mt-3 text-base font-bold text-[#0B1220]">
-                  HR Operations
-                </p>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                  HR Operations focuses on the consistent execution of HR
-                  activities such as onboarding, attendance, leave,
-                  documentation, payroll coordination and employee
-                  administration.
-                </p>
-              </Card>
+              <Reveal delayMs={80} className="flex">
+                <Card className="card-lift p-5 bg-white border-slate-200 w-full">
+                  <span className="inline-block rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600">
+                    Process &amp; Execution
+                  </span>
+                  <p className="mt-3 text-base font-bold text-[#0B1220]">
+                    HR Operations
+                  </p>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                    HR Operations focuses on the consistent execution of HR
+                    activities such as onboarding, attendance, leave,
+                    documentation, payroll coordination and employee
+                    administration.
+                  </p>
+                </Card>
+              </Reveal>
 
-              <Card className="p-5 bg-white border-[#0066FF]/35 ring-1 ring-[#0066FF]/10">
-                <span className="inline-block rounded-full bg-[#EEF5FF] px-2.5 py-0.5 text-[11px] font-semibold text-[#0066FF]">
-                  Business Alignment
-                </span>
-                <p className="mt-3 text-base font-bold text-[#0B1220]">
-                  HR Business Partnering
-                </p>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                  HR Business Partnering focuses on connecting people and
-                  organisational matters with business priorities. It works with
-                  leadership and managers on workforce requirements, performance,
-                  talent, employee relations and organisational effectiveness.
-                </p>
-              </Card>
+              <Reveal delayMs={160} className="flex">
+                <Card className="card-lift p-5 bg-white border-[#0066FF]/35 ring-1 ring-[#0066FF]/10 w-full">
+                  <span className="inline-block rounded-full bg-[#EEF5FF] px-2.5 py-0.5 text-[11px] font-semibold text-[#0066FF]">
+                    Business Alignment
+                  </span>
+                  <p className="mt-3 text-base font-bold text-[#0B1220]">
+                    HR Business Partnering
+                  </p>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                    HR Business Partnering focuses on connecting people and
+                    organisational matters with business priorities. It works
+                    with leadership and managers on workforce requirements,
+                    performance, talent, employee relations and organisational
+                    effectiveness.
+                  </p>
+                </Card>
+              </Reveal>
             </div>
 
             <Expander

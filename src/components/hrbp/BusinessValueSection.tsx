@@ -2,6 +2,7 @@ import React from "react";
 import { ArrowRight, Check } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Expander } from "@/components/ui/expander";
+import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/hrbp/SectionHeading";
 import {
   BUSINESS_SITUATIONS_TABLE,
@@ -17,22 +18,27 @@ export function BusinessValueSection() {
       className="bg-[#F4F8FF] py-12 sm:py-16 border-b border-slate-200/70"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <SectionHeading
-            eyebrow="Business Value & Deliverables"
-            id="business-value-h2"
-            title="How HR Business Partnering Supports Business Performance"
-            subtitle="Turning People Insights into Practical Business Actions"
-            description="The value of HR Business Partnering is not limited to completing HR activities. It comes from helping management understand workforce challenges, make informed decisions and take appropriate action."
-          />
-          <a
-            href="#enquiry-form"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0066FF] hover:underline shrink-0"
-          >
-            Request deliverables sample
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </a>
-        </div>
+        <Reveal>
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <SectionHeading
+              eyebrow="Business Value & Deliverables"
+              id="business-value-h2"
+              title="How HR Business Partnering Supports Business Performance"
+              subtitle="Turning People Insights into Practical Business Actions"
+              description="The value of HR Business Partnering is not limited to completing HR activities. It comes from helping management understand workforce challenges, make informed decisions and take appropriate action."
+            />
+            <a
+              href="#enquiry-form"
+              className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[#0066FF] hover:underline shrink-0"
+            >
+              Request deliverables sample
+              <ArrowRight
+                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                aria-hidden="true"
+              />
+            </a>
+          </div>
+        </Reveal>
 
         {/* 7 Numbered Outcome Cards */}
         <p className="mt-6 text-xs font-medium text-slate-600 sm:text-sm">
@@ -40,20 +46,23 @@ export function BusinessValueSection() {
         </p>
         <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {BUSINESS_VALUE_PILLARS.map((pillar, index) => (
-            <Card
+            <Reveal
               key={pillar.title}
-              className="p-5 bg-white border-slate-200/90 hover:border-[#0066FF]/35 transition-all"
+              delayMs={(index % 4) * 80}
+              className="flex"
             >
-              <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[#0066FF]/10 text-xs font-bold text-[#0066FF]">
-                0{index + 1}
-              </span>
-              <p className="mt-3 text-sm font-bold text-[#0B1220] sm:text-base">
-                {pillar.title}
-              </p>
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                {pillar.description}
-              </p>
-            </Card>
+              <Card className="group card-lift p-5 bg-white border-slate-200/90 w-full">
+                <span className="card-badge-scale inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[#0066FF]/10 text-xs font-bold text-[#0066FF]">
+                  0{index + 1}
+                </span>
+                <p className="mt-3 text-sm font-bold text-[#0B1220] sm:text-base">
+                  {pillar.title}
+                </p>
+                <p className="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                  {pillar.description}
+                </p>
+              </Card>
+            </Reveal>
           ))}
         </div>
 
@@ -92,7 +101,7 @@ export function BusinessValueSection() {
         </Expander>
 
         {/* Compact Business Situations Table (scrollable on mobile) */}
-        <div className="mt-10">
+        <Reveal className="mt-10">
           <h3 className="text-lg font-bold text-[#0B1220] sm:text-xl">
             Business Situations We Help Address
           </h3>
@@ -138,7 +147,7 @@ export function BusinessValueSection() {
               </table>
             </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
