@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React from "react";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Expander } from "@/components/ui/expander";
@@ -12,49 +12,15 @@ import {
   PROCESS_STEPS,
   WORKING_QUADRANTS,
 } from "@/data/hrbp-content";
-import { cn } from "@/lib/utils";
 
 export function ProcessStepsSection() {
-  const timelineRef = useRef<HTMLDivElement>(null);
-  const [lineActive, setLineActive] = useState(false);
-
-  useEffect(() => {
-    const el = timelineRef.current;
-    if (!el) return;
-
-    const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    if (prefersReduced || typeof IntersectionObserver === "undefined") {
-      const id = requestAnimationFrame(() => setLineActive(true));
-      return () => cancelAnimationFrame(id);
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setLineActive(true);
-            observer.disconnect();
-            break;
-          }
-        }
-      },
-      { threshold: 0.2 }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <section
       id="how-it-works"
       aria-labelledby="how-it-works-h2"
-      className="bg-white py-12 sm:py-16 border-b border-slate-200/70"
+      className="bg-white py-14 sm:py-20 border-b border-slate-200/70"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <SectionHeading
@@ -77,66 +43,30 @@ export function ProcessStepsSection() {
           </div>
         </Reveal>
 
-        {/* 5-Step Numbered Timeline with connecting progress line */}
-        <div ref={timelineRef} className="relative mt-8">
-          {/* Desktop horizontal connecting track & animated fill */}
-          <div
-            aria-hidden="true"
-            className="hidden lg:block absolute top-9 left-8 right-8 h-0.5 bg-slate-200 overflow-hidden rounded-full"
-          >
-            <div
-              data-active={lineActive ? "true" : "false"}
-              className="process-line-fill h-full w-full bg-gradient-to-r from-[#0066FF] via-[#0AB5FF] to-[#38E1FF]"
-            />
-          </div>
-
-          <div className="relative grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-5">
-            {PROCESS_STEPS.map((item, idx) => (
-              <Reveal key={item.step} delayMs={idx * 80} className="flex">
-                <Card className="group card-lift flex flex-col p-5 bg-[#F8FAFC] border-slate-200/90 hover:bg-white w-full">
-                  <div className="flex items-center justify-between">
-                    <span
-                      className={cn(
-                        "card-badge-scale relative z-10 inline-flex h-8 w-8 items-center justify-center rounded-xl text-xs font-bold text-white transition-colors duration-500",
-                        lineActive ? "bg-[#0066FF]" : "bg-slate-400"
-                      )}
-                      style={
-                        lineActive
-                          ? { transitionDelay: `${idx * 120}ms` }
-                          : undefined
-                      }
-                    >
-                      0{idx + 1}
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className={cn(
-                        "h-2 w-2 rounded-full transition-all duration-500",
-                        lineActive
-                          ? "bg-[#0AB5FF] scale-100 opacity-100"
-                          : "bg-slate-300 scale-75 opacity-50"
-                      )}
-                      style={
-                        lineActive
-                          ? { transitionDelay: `${idx * 120 + 100}ms` }
-                          : undefined
-                      }
-                    />
-                  </div>
-                  <p className="mt-3.5 text-sm font-bold leading-snug text-[#0B1220]">
-                    {item.title}
-                  </p>
-                  <p className="mt-2 text-xs leading-relaxed text-slate-600">
+        {/* 3-Column Grid: numbered light-blue circle badges + top border line per item */}
+        <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+          {PROCESS_STEPS.map((item, idx) => {
+            const cleanTitle = item.title.replace(/^Step\s+\d+\s*[–-]\s*/, "");
+            return (
+              <Reveal key={item.step} delayMs={(idx % 3) * 80}>
+                <div className="group border-t-2 border-slate-200 pt-6 transition-colors duration-200 hover:border-[#0066FF]">
+                  <span className="card-badge-scale inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#EEF5FF] text-xs font-bold text-[#0066FF] ring-1 ring-[#0066FF]/15">
+                    0{idx + 1}
+                  </span>
+                  <h3 className="mt-4 text-base font-bold leading-snug text-[#0B1220] sm:text-lg">
+                    {cleanTitle}
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
                     {item.description}
                   </p>
-                </Card>
+                </div>
               </Reveal>
-            ))}
-          </div>
+            );
+          })}
         </div>
 
         {/* Governance, Working Cadence & Pre-Recommendation Review in Accordions */}
-        <div className="mt-6 space-y-3">
+        <div className="mt-10 space-y-3">
           <Expander
             label="What Working With an HR Business Partner Looks Like (4 engagement pillars)"
             openLabel="Hide working cadence"

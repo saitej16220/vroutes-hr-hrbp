@@ -8,36 +8,30 @@ import { HRBP_FAQS } from "@/data/hrbp-content";
 import { cn } from "@/lib/utils";
 
 export function FAQAccordion() {
-  const [openIds, setOpenIds] = useState<Record<string, boolean>>({});
-
-  const allExpanded = HRBP_FAQS.every((faq) => openIds[faq.id]);
+  const [openId, setOpenId] = useState<string | null>(null);
+  const [expandedAll, setExpandedAll] = useState(false);
 
   const toggleFaq = (id: string) => {
-    setOpenIds((prev) => ({
-      ...prev,
-      [id]: !prev[id],
-    }));
+    if (expandedAll) {
+      setExpandedAll(false);
+      setOpenId(id);
+      return;
+    }
+    setOpenId((prev) => (prev === id ? null : id));
   };
 
   const toggleAll = () => {
-    if (allExpanded) {
-      setOpenIds({});
-    } else {
-      const next: Record<string, boolean> = {};
-      for (const faq of HRBP_FAQS) {
-        next[faq.id] = true;
-      }
-      setOpenIds(next);
-    }
+    setExpandedAll((prev) => !prev);
+    setOpenId(null);
   };
 
   return (
     <section
       id="faqs"
       aria-labelledby="faq-h2"
-      className="bg-[#F4F8FF] py-12 sm:py-16 border-b border-slate-200/70"
+      className="bg-[#F4F8FF] py-14 sm:py-20 border-b border-slate-200/70"
     >
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <SectionHeading
@@ -48,16 +42,17 @@ export function FAQAccordion() {
             <button
               type="button"
               onClick={toggleAll}
-              className="self-start sm:self-auto shrink-0 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-[#0066FF] transition-all duration-200 hover:scale-[1.02] hover:border-[#0066FF]/40 hover:bg-[#EEF5FF] hover:shadow-xs cursor-pointer"
+              className="self-start sm:self-auto shrink-0 rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-[#0066FF] transition-all duration-200 hover:scale-[1.02] hover:border-[#0066FF]/40 hover:bg-[#EEF5FF] hover:shadow-xs cursor-pointer"
             >
-              {allExpanded ? "Collapse All" : "Expand All 18 FAQs"}
+              {expandedAll ? "Collapse All" : "Expand All 18 FAQs"}
             </button>
           </div>
         </Reveal>
 
-        <div className="mt-7 space-y-2.5">
+        {/* 2-column white rounded accordion cards */}
+        <div className="mt-9 grid grid-cols-1 items-start gap-4 md:grid-cols-2">
           {HRBP_FAQS.map((faq) => {
-            const isOpen = Boolean(openIds[faq.id]);
+            const isOpen = expandedAll || openId === faq.id;
             const triggerId = `${faq.id}-trigger`;
             const panelId = `${faq.id}-panel`;
 
@@ -65,10 +60,10 @@ export function FAQAccordion() {
               <div
                 key={faq.id}
                 className={cn(
-                  "rounded-2xl border bg-white transition-all duration-200",
+                  "self-start h-fit rounded-2xl border bg-white transition-all duration-200",
                   isOpen
-                    ? "border-[#0066FF]/35 shadow-xs"
-                    : "border-slate-200 hover:border-[#0AB5FF]/60"
+                    ? "border-[#0066FF]/40 shadow-[0_10px_28px_-10px_rgba(0,102,255,0.14)]"
+                    : "border-slate-200/90 hover:border-[#0AB5FF]"
                 )}
               >
                 <button
@@ -79,18 +74,17 @@ export function FAQAccordion() {
                   onClick={() => toggleFaq(faq.id)}
                   className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left cursor-pointer rounded-2xl focus-visible:outline-2 focus-visible:outline-[#0066FF]"
                 >
-                  <span className="text-sm font-semibold text-[#0B1220] sm:text-base">
+                  <span className="text-sm font-bold text-[#0B1220] sm:text-[15px]">
                     {faq.question}
                   </span>
                   <span
                     aria-hidden="true"
                     className={cn(
-                      "flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 transition-transform duration-300",
-                      isOpen &&
-                        "rotate-180 border-[#0066FF]/30 bg-[#0066FF] text-white"
+                      "flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#EEF5FF] text-[#0066FF] transition-all duration-300",
+                      isOpen && "rotate-180 bg-[#0066FF] text-white"
                     )}
                   >
-                    <ChevronDown className="h-3.5 w-3.5" />
+                    <ChevronDown className="h-4 w-4" />
                   </span>
                 </button>
 

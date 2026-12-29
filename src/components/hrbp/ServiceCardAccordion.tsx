@@ -1,11 +1,34 @@
 "use client";
 
 import React, { useState } from "react";
-import { CheckCircle2, ChevronDown } from "lucide-react";
+import {
+  ArrowRight,
+  Award,
+  BarChart3,
+  Briefcase,
+  CheckCircle2,
+  ChevronDown,
+  HeartHandshake,
+  Network,
+  RefreshCw,
+  TrendingUp,
+  Users,
+} from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Reveal } from "@/components/ui/reveal";
 import { cn } from "@/lib/utils";
 import type { ServiceArea } from "@/data/hrbp-content";
+
+const ICON_MAP = {
+  briefcase: Briefcase,
+  sitemap: Network,
+  trending: TrendingUp,
+  users: Users,
+  award: Award,
+  heartHandshake: HeartHandshake,
+  refresh: RefreshCw,
+  barChart: BarChart3,
+};
 
 interface ServiceCardAccordionProps {
   areas: ServiceArea[];
@@ -31,25 +54,26 @@ export function ServiceCardAccordion({ areas }: ServiceCardAccordionProps) {
 
   return (
     <div>
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <p className="text-xs font-medium text-slate-500 sm:text-sm">
           Click any service card to expand the full scope checklist.
         </p>
         <button
           type="button"
           onClick={toggleAll}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#0066FF] transition-all duration-200 hover:scale-[1.02] hover:border-[#0066FF]/40 hover:bg-[#F4F8FF] hover:shadow-xs cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-4 py-1.5 text-xs font-semibold text-[#0066FF] transition-all duration-200 hover:scale-[1.02] hover:border-[#0066FF]/40 hover:bg-[#EEF5FF] hover:shadow-xs cursor-pointer"
         >
           {expandedAll ? "Collapse All" : "Expand All 8 Services"}
         </button>
       </div>
 
-      <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-2">
+      <div className="grid grid-cols-1 items-start gap-5 md:grid-cols-2">
         {areas.map((area, idx) => {
+          const Icon = ICON_MAP[area.iconName];
           const isOpen = expandedAll || openId === area.id;
           const panelId = `service-panel-${area.id}`;
           const triggerId = `service-trigger-${area.id}`;
-          // Keep only the "01" badge, strip any leading "1. " from the title
+          // Remove leading "1. " so there is no duplicate numbering
           const cleanTitle = area.title.replace(/^\d+\.\s*/, "");
 
           return (
@@ -60,10 +84,10 @@ export function ServiceCardAccordion({ areas }: ServiceCardAccordionProps) {
             >
               <Card
                 className={cn(
-                  "group card-lift self-start h-fit overflow-hidden",
+                  "group card-lift self-start h-fit overflow-hidden rounded-[20px] bg-white",
                   isOpen
-                    ? "border-[#0066FF]/35 shadow-[0_12px_32px_-12px_rgba(0,102,255,0.14)]"
-                    : "hover:border-[#0AB5FF]"
+                    ? "border-[#0066FF]/40 shadow-[0_14px_34px_-12px_rgba(0,102,255,0.16)]"
+                    : "border-slate-200/80 hover:border-[#0AB5FF]"
                 )}
               >
                 <button
@@ -72,37 +96,47 @@ export function ServiceCardAccordion({ areas }: ServiceCardAccordionProps) {
                   aria-expanded={isOpen}
                   aria-controls={panelId}
                   onClick={() => toggleItem(area.id)}
-                  className="flex w-full items-start justify-between gap-3 p-5 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-[#0066FF]"
+                  className="flex w-full flex-col items-start p-6 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-[#0066FF]"
                 >
-                  <div className="flex items-start gap-3.5 min-w-0">
+                  <div className="flex w-full items-center justify-between">
                     <span
                       className={cn(
-                        "card-badge-scale flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-xs font-bold transition-colors",
+                        "card-badge-scale flex h-11 w-11 items-center justify-center rounded-2xl transition-colors",
                         isOpen
                           ? "bg-[#0066FF] text-white"
-                          : "bg-[#EEF5FF] text-[#0066FF]"
+                          : "bg-gradient-to-br from-[#0066FF]/10 to-[#38E1FF]/20 text-[#0066FF]"
                       )}
                     >
-                      {area.number}
+                      <Icon className="h-5 w-5" aria-hidden="true" />
                     </span>
-                    <div className="min-w-0">
-                      <p className="text-sm font-bold text-[#0B1220] sm:text-base">
-                        {cleanTitle}
-                      </p>
-                      <p className="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                        {area.shortSummary}
-                      </p>
-                    </div>
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        "flex h-7 w-7 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-slate-500 transition-transform duration-300",
+                        isOpen &&
+                          "rotate-180 border-[#0066FF]/30 bg-[#EEF5FF] text-[#0066FF]"
+                      )}
+                    >
+                      <ChevronDown className="h-3.5 w-3.5" />
+                    </span>
                   </div>
-                  <span
-                    aria-hidden="true"
-                    className={cn(
-                      "mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition-transform duration-300",
-                      isOpen &&
-                        "rotate-180 border-[#0066FF]/30 bg-[#EEF5FF] text-[#0066FF]"
-                    )}
-                  >
-                    <ChevronDown className="h-3.5 w-3.5" />
+
+                  <p className="mt-4 text-base font-bold text-[#0B1220] sm:text-lg">
+                    {cleanTitle}
+                  </p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+                    {area.shortSummary}
+                  </p>
+
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#0066FF] sm:text-sm">
+                    {isOpen ? "Hide scope details" : "Explore service"}
+                    <ArrowRight
+                      className={cn(
+                        "h-3.5 w-3.5 transition-transform duration-200",
+                        !isOpen && "group-hover:translate-x-1"
+                      )}
+                      aria-hidden="true"
+                    />
                   </span>
                 </button>
 
@@ -119,7 +153,7 @@ export function ServiceCardAccordion({ areas }: ServiceCardAccordionProps) {
                   )}
                 >
                   <div className="overflow-hidden">
-                    <div className="border-t border-slate-100 bg-[#F8FAFC]/80 px-5 py-4">
+                    <div className="border-t border-slate-100 bg-[#F8FAFC] px-6 py-5">
                       <p className="mb-3 text-xs font-medium text-slate-700 sm:text-sm">
                         {area.description}
                       </p>
@@ -127,10 +161,10 @@ export function ServiceCardAccordion({ areas }: ServiceCardAccordionProps) {
                         {area.bullets.map((bullet) => (
                           <li
                             key={bullet}
-                            className="flex items-start gap-2 text-xs leading-relaxed text-slate-700 sm:text-sm"
+                            className="flex items-start gap-2.5 text-xs leading-relaxed text-slate-700 sm:text-sm"
                           >
                             <CheckCircle2
-                              className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0066FF]"
+                              className="mt-0.5 h-4 w-4 shrink-0 text-[#0066FF]"
                               aria-hidden="true"
                             />
                             <span>{bullet}</span>
@@ -139,7 +173,7 @@ export function ServiceCardAccordion({ areas }: ServiceCardAccordionProps) {
                       </ul>
 
                       {area.relatedLink && (
-                        <p className="mt-3.5 rounded-xl border border-[#0066FF]/15 bg-white px-3.5 py-2.5 text-xs leading-relaxed text-slate-600">
+                        <p className="mt-4 rounded-xl border border-[#0066FF]/15 bg-white px-4 py-3 text-xs leading-relaxed text-slate-600">
                           {area.relatedLink.prefixText}
                           <a
                             href={area.relatedLink.href}

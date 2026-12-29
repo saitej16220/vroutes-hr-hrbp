@@ -1,6 +1,5 @@
 import React from "react";
 import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { Reveal } from "@/components/ui/reveal";
 import { buttonVariants } from "@/components/ui/button";
 import { EnquiryForm } from "@/components/hrbp/EnquiryForm";
@@ -11,18 +10,22 @@ export function ClosingAndEnquirySection() {
     <section
       id="enquiry-form"
       aria-labelledby="closing-cta-h2"
-      className="bg-white py-12 sm:py-16 scroll-mt-20"
+      className="bg-white py-14 sm:py-20 scroll-mt-20"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
           {/* Closing CTA Copy */}
           <Reveal className="lg:col-span-6">
-            <Badge variant="brand" className="mb-3">
-              Get Started
-            </Badge>
+            <p className="mb-3 inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0AB5FF]">
+              <span
+                aria-hidden="true"
+                className="inline-block h-[2px] w-6 rounded-full bg-[#0066FF]"
+              />
+              <span>Get Started</span>
+            </p>
             <h2
               id="closing-cta-h2"
-              className="text-2xl font-bold tracking-tight text-[#0B1220] sm:text-3xl"
+              className="text-2xl font-bold tracking-tight text-[#0B1220] sm:text-3xl lg:text-[34px] lg:leading-tight"
             >
               Looking for an HR Business Partner Who Understands Your Business?
             </h2>
@@ -55,12 +58,12 @@ export function ClosingAndEnquirySection() {
               </p>
             </div>
 
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <a
                 href="#enquiry-name"
                 className={cn(
                   buttonVariants({ variant: "primary", size: "lg" }),
-                  "justify-center"
+                  "justify-center rounded-full px-7"
                 )}
               >
                 Talk to Our HR Team
@@ -70,14 +73,14 @@ export function ClosingAndEnquirySection() {
                 href="#hr-assessment"
                 className={cn(
                   buttonVariants({ variant: "outline", size: "lg" }),
-                  "justify-center"
+                  "justify-center rounded-full px-7"
                 )}
               >
                 Request an HR Assessment
               </a>
             </div>
 
-            <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-[#F8FAFC] p-3.5 transition-colors hover:border-[#0AB5FF]">
                 <Mail
                   className="h-4 w-4 shrink-0 text-[#0066FF]"
@@ -102,14 +105,21 @@ export function ClosingAndEnquirySection() {
                   +91 934-644-3353
                 </a>
               </div>
-              <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-[#F8FAFC] p-3.5 sm:col-span-2 transition-colors hover:border-[#0AB5FF]">
+              <div className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-[#F8FAFC] p-3.5 sm:col-span-2 transition-colors hover:border-[#0AB5FF]">
                 <MapPin
-                  className="h-4 w-4 shrink-0 text-[#0066FF]"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[#0066FF]"
                   aria-hidden="true"
                 />
-                <span className="text-xs font-semibold text-[#0B1220] sm:text-sm">
-                  Hyderabad – India &nbsp;|&nbsp; Toronto – Canada
-                </span>
+                <div className="text-xs text-[#0B1220] sm:text-sm space-y-1">
+                  <p>
+                    <strong>Hyderabad:</strong> Krishe Emerald, Kondapur, Laxmi
+                    Cyber City, HITEC City, Hyderabad 500032
+                  </p>
+                  <p>
+                    <strong>Toronto:</strong> 240 Richmond St W, Toronto ON M5V
+                    1V6 · +1 (647) 600-9848
+                  </p>
+                </div>
               </div>
             </div>
           </Reveal>

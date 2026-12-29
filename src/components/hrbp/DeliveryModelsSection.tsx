@@ -1,6 +1,7 @@
-import React from "react";
+"use client";
+
+import React, { useEffect, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
-import { Card } from "@/components/ui/card";
 import { Expander } from "@/components/ui/expander";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/hrbp/SectionHeading";
@@ -34,24 +35,58 @@ const ENGAGEMENT_CHIPS = [
 ];
 
 export function DeliveryModelsSection() {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [lineActive, setLineActive] = useState(false);
+
+  useEffect(() => {
+    const el = trackRef.current;
+    if (!el) return;
+
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (prefersReduced || typeof IntersectionObserver === "undefined") {
+      const id = requestAnimationFrame(() => setLineActive(true));
+      return () => cancelAnimationFrame(id);
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setLineActive(true);
+            observer.disconnect();
+            break;
+          }
+        }
+      },
+      { threshold: 0.2 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section
       id="delivery-models"
       aria-labelledby="delivery-models-h2"
-      className="bg-[#F4F8FF] py-12 sm:py-16 border-b border-slate-200/70"
+      className="bg-[#081120] py-16 sm:py-22 text-white"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <SectionHeading
               eyebrow="Delivery & Engagement Models"
               id="delivery-models-h2"
+              tone="dark"
               title="Flexible HR Business Partnering Support"
               description="Organisations have different requirements depending on their size, workforce, internal HR capabilities and management structure. We offer flexible HRBP arrangements based on the level of support required."
             />
             <a
               href="#enquiry-form"
-              className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[#0066FF] hover:underline shrink-0"
+              className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[#38E1FF] hover:underline shrink-0"
             >
               Choose a model
               <ArrowRight
@@ -62,41 +97,51 @@ export function DeliveryModelsSection() {
           </div>
         </Reveal>
 
-        {/* 4 Model Cards: Virtual / Hybrid / On-site / White-label */}
-        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {ALL_FOUR_MODELS.map((model, idx) => (
-            <Reveal key={model.title} delayMs={idx * 80} className="flex">
-              <Card className="group card-lift flex flex-col justify-between p-5 bg-white w-full">
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="card-badge-scale inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#EEF5FF] text-xs font-bold text-[#0066FF]">
+        {/* 01-04 Numbered blue circles connected by horizontal line */}
+        <div ref={trackRef} className="relative mt-12">
+          <div
+            aria-hidden="true"
+            className="hidden lg:block absolute top-6 left-6 right-[calc(25%-24px)] h-px bg-white/15 overflow-hidden"
+          >
+            <div
+              data-active={lineActive ? "true" : "false"}
+              className="process-line-fill h-full w-full bg-gradient-to-r from-[#0066FF] via-[#0AB5FF] to-[#38E1FF]"
+            />
+          </div>
+
+          <div className="relative grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {ALL_FOUR_MODELS.map((model, idx) => (
+              <Reveal key={model.title} delayMs={idx * 80}>
+                <div className="group flex flex-col">
+                  <div className="flex items-center gap-3">
+                    <span className="card-badge-scale relative z-10 inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#0066FF] text-sm font-bold text-white ring-4 ring-[#081120] shadow-[0_0_24px_rgba(0,102,255,0.45)]">
                       {model.number}
                     </span>
-                    <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-600">
+                    <span className="rounded-full border border-[#38E1FF]/25 bg-[#38E1FF]/10 px-2.5 py-0.5 text-[11px] font-medium text-[#38E1FF]">
                       {model.tag}
                     </span>
                   </div>
-                  <h3 className="mt-4 text-sm font-bold text-[#0B1220] sm:text-base">
+                  <h3 className="mt-5 text-base font-bold text-white sm:text-lg">
                     {model.title}
                   </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#9DB2CE]">
                     {model.description}
                   </p>
                 </div>
-              </Card>
-            </Reveal>
-          ))}
+              </Reveal>
+            ))}
+          </div>
         </div>
 
         {/* Engagement Chips + Full Engagement Arrangements in Expander */}
         <Reveal delayMs={120}>
-          <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+          <div className="mt-12 rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-xs">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <h3 className="text-sm font-bold text-[#0B1220] sm:text-base">
+                <h3 className="text-sm font-bold text-white sm:text-base">
                   Engagement Based on Business Requirements
                 </h3>
-                <p className="mt-0.5 text-xs text-slate-600 sm:text-sm">
+                <p className="mt-0.5 text-xs text-[#9DB2CE] sm:text-sm">
                   The engagement model, availability, responsibilities and
                   deliverables are agreed based on the organisation&apos;s
                   requirements.
@@ -106,7 +151,7 @@ export function DeliveryModelsSection() {
                 {ENGAGEMENT_CHIPS.map((chip) => (
                   <span
                     key={chip}
-                    className="inline-flex items-center rounded-full border border-[#0066FF]/20 bg-[#EEF5FF] px-3 py-1 text-xs font-semibold text-[#0066FF] transition-transform duration-200 hover:-translate-y-0.5"
+                    className="inline-flex items-center rounded-full border border-[#38E1FF]/30 bg-[#0066FF]/20 px-3 py-1 text-xs font-semibold text-[#38E1FF]"
                   >
                     {chip}
                   </span>
@@ -117,19 +162,19 @@ export function DeliveryModelsSection() {
             <Expander
               label="View all 6 engagement arrangements"
               openLabel="Hide engagement details"
-              className="mt-4"
+              className="mt-5"
             >
-              <div className="border-t border-slate-100 pt-4">
-                <p className="text-xs text-slate-600 sm:text-sm">
+              <div className="border-t border-white/10 pt-4">
+                <p className="text-xs text-[#9DB2CE] sm:text-sm">
                   HRBP support can be structured through different engagement
                   arrangements, depending on the organisation&apos;s
                   requirements:
                 </p>
-                <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                <ul className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
                   {ENGAGEMENT_ARRANGEMENTS.map((item) => (
                     <li
                       key={item}
-                      className="rounded-xl border border-slate-200/80 bg-[#F8FAFC] px-3.5 py-2 text-xs text-slate-700 sm:text-sm"
+                      className="rounded-xl border border-white/10 bg-[#0E1A2E] px-3.5 py-2.5 text-xs text-slate-200 sm:text-sm"
                     >
                       {item}
                     </li>

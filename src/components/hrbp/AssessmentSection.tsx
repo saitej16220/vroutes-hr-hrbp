@@ -1,6 +1,5 @@
 import React from "react";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { Expander } from "@/components/ui/expander";
 import { Reveal } from "@/components/ui/reveal";
@@ -16,26 +15,40 @@ export function AssessmentSection() {
     <section
       id="hr-assessment"
       aria-labelledby="hr-assessment-h2"
-      className="bg-[#F4F8FF] py-12 sm:py-16 border-b border-slate-200/70"
+      className="bg-[#F4F8FF] py-14 sm:py-18 border-b border-slate-200/70"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <div className="rounded-[20px] border border-[#0066FF]/20 bg-gradient-to-br from-white via-[#F9FBFF] to-[#EEF5FF] p-6 sm:p-8 lg:p-10 shadow-[0_14px_40px_-15px_rgba(0,102,255,0.12)]">
-            <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+          {/* Dark navy rounded CTA band container */}
+          <div className="relative overflow-hidden rounded-[24px] bg-[#081120] p-7 sm:p-10 lg:p-12 text-white shadow-[0_24px_60px_-20px_rgba(8,17,32,0.45)]">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-[#0066FF]/25 blur-3xl"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-20 left-1/4 h-48 w-48 rounded-full bg-[#38E1FF]/15 blur-3xl"
+            />
+
+            <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
               <div className="max-w-2xl">
-                <Badge variant="brand" className="mb-3">
-                  HRBP Assessment &amp; Consulting
-                </Badge>
+                <p className="mb-3 inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#38E1FF]">
+                  <span
+                    aria-hidden="true"
+                    className="inline-block h-[2px] w-6 rounded-full bg-[#38E1FF]"
+                  />
+                  <span>HRBP Assessment &amp; Consulting</span>
+                </p>
                 <h2
                   id="hr-assessment-h2"
-                  className="text-2xl font-bold tracking-tight text-[#0B1220] sm:text-3xl"
+                  className="text-2xl font-bold font-serif tracking-normal text-white sm:text-3xl lg:text-[34px] lg:leading-tight"
                 >
                   Not Sure What Kind of HRBP Support Your Business Needs?
                 </h2>
-                <h3 className="mt-2 text-base font-semibold text-[#0066FF] sm:text-lg">
+                <h3 className="mt-2.5 text-base font-semibold text-[#38E1FF] sm:text-lg">
                   Start With an HR and Organisation Effectiveness Assessment
                 </h3>
-                <p className="mt-3 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                <p className="mt-3 text-sm leading-relaxed text-slate-300">
                   Before committing to an ongoing HR Business Partnering
                   arrangement, businesses may benefit from understanding their
                   existing people practices, organisational structure and
@@ -49,8 +62,8 @@ export function AssessmentSection() {
                 <a
                   href="#enquiry-form"
                   className={cn(
-                    buttonVariants({ variant: "primary", size: "lg" }),
-                    "w-full sm:w-auto justify-center"
+                    buttonVariants({ variant: "white", size: "lg" }),
+                    "w-full sm:w-auto justify-center rounded-full px-7 text-[#0B1220]"
                   )}
                 >
                   Request an HR Assessment
@@ -62,10 +75,10 @@ export function AssessmentSection() {
             <Expander
               label="View Assessment Coverage (8 areas) & Deliverables (6 outputs)"
               openLabel="Hide Assessment Details"
-              className="mt-6"
+              className="relative mt-7"
             >
               <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-                <Card className="p-5 bg-white">
+                <Card className="p-5 bg-white text-[#0B1220]">
                   <p className="text-sm font-bold text-[#0B1220] sm:text-base">
                     Assessment Coverage
                   </p>
@@ -85,7 +98,7 @@ export function AssessmentSection() {
                   </ul>
                 </Card>
 
-                <Card className="p-5 bg-white flex flex-col justify-between">
+                <Card className="p-5 bg-white text-[#0B1220] flex flex-col justify-between">
                   <div>
                     <p className="text-sm font-bold text-[#0B1220] sm:text-base">
                       Assessment Deliverables

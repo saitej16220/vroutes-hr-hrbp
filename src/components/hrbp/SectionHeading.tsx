@@ -1,5 +1,4 @@
 import React from "react";
-import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
 interface SectionHeadingProps {
@@ -8,6 +7,7 @@ interface SectionHeadingProps {
   subtitle?: string;
   description?: string;
   align?: "left" | "center";
+  tone?: "light" | "dark";
   className?: string;
   id?: string;
 }
@@ -18,9 +18,12 @@ export function SectionHeading({
   subtitle,
   description,
   align = "left",
+  tone = "light",
   className,
   id,
 }: SectionHeadingProps) {
+  const isDark = tone === "dark";
+
   return (
     <div
       className={cn(
@@ -30,23 +33,48 @@ export function SectionHeading({
       )}
     >
       {eyebrow && (
-        <Badge variant="cyan" className="mb-3">
-          {eyebrow}
-        </Badge>
+        <p
+          className={cn(
+            "mb-3 inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.14em]",
+            isDark ? "text-[#38E1FF]" : "text-[#0AB5FF]"
+          )}
+        >
+          <span
+            aria-hidden="true"
+            className={cn(
+              "inline-block h-[2px] w-6 rounded-full",
+              isDark ? "bg-[#38E1FF]" : "bg-[#0066FF]"
+            )}
+          />
+          <span>{eyebrow}</span>
+        </p>
       )}
       <h2
         id={id}
-        className="text-2xl font-bold tracking-tight text-[#0B1220] sm:text-3xl lg:text-[34px] lg:leading-tight"
+        className={cn(
+          "text-2xl font-bold tracking-tight sm:text-3xl lg:text-[36px] lg:leading-[1.16]",
+          isDark ? "text-white font-serif tracking-normal" : "text-[#0B1220]"
+        )}
       >
         {title}
       </h2>
       {subtitle && (
-        <h3 className="mt-3 text-base font-semibold text-[#0066FF] sm:text-lg lg:text-xl">
+        <h3
+          className={cn(
+            "mt-3 text-base font-semibold sm:text-lg lg:text-xl",
+            isDark ? "text-[#38E1FF]" : "text-[#0066FF]"
+          )}
+        >
           {subtitle}
         </h3>
       )}
       {description && (
-        <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base">
+        <p
+          className={cn(
+            "mt-4 text-sm leading-relaxed sm:text-base",
+            isDark ? "text-slate-300" : "text-slate-600"
+          )}
+        >
           {description}
         </p>
       )}

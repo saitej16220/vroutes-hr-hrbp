@@ -15,9 +15,9 @@ export function ServicesScopeSection() {
     <section
       id="services-scope"
       aria-labelledby="services-scope-h2"
-      className="bg-white py-12 sm:py-16 border-b border-slate-200/70"
+      className="bg-[#F4F8FF] py-14 sm:py-20 border-b border-slate-200/70"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <SectionHeading
@@ -40,7 +40,7 @@ export function ServicesScopeSection() {
           </div>
         </Reveal>
 
-        <div className="mt-8">
+        <div className="mt-10">
           <ServiceCardAccordion areas={HRBP_SERVICE_AREAS} />
         </div>
 
@@ -48,9 +48,9 @@ export function ServicesScopeSection() {
         <Expander
           label="View 6 additional advisory areas (Compensation, Budgets, Health & Due Diligence)"
           openLabel="Hide additional advisory areas"
-          className="mt-6"
+          className="mt-8"
         >
-          <div className="rounded-2xl border border-slate-200/80 bg-[#F4F8FF] p-5 sm:p-6">
+          <div className="rounded-2xl border border-slate-200/80 bg-white p-6">
             <h3 className="text-base font-bold text-[#0B1220] sm:text-lg">
               Additional Advisory Areas
             </h3>
@@ -58,13 +58,13 @@ export function ServicesScopeSection() {
               Depending on the organisation&apos;s requirements and agreed scope,
               HRBP engagements can also include:
             </p>
-            <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {ADDITIONAL_ADVISORY_AREAS.map((item, idx) => (
-                <Card key={item.title} className="group card-lift p-4 bg-white">
-                  <span className="card-badge-scale inline-flex h-6 w-6 items-center justify-center rounded-md bg-[#EEF5FF] text-[11px] font-bold text-[#0066FF]">
+                <Card key={item.title} className="group card-lift p-5 bg-[#F8FAFC] hover:bg-white">
+                  <span className="card-badge-scale inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#EEF5FF] text-[11px] font-bold text-[#0066FF]">
                     0{idx + 1}
                   </span>
-                  <p className="mt-2.5 text-sm font-bold text-[#0B1220]">
+                  <p className="mt-3 text-sm font-bold text-[#0B1220]">
                     {item.title}
                   </p>
                   <p className="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
