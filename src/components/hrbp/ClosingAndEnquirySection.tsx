@@ -10,23 +10,23 @@ export function ClosingAndEnquirySection() {
     <section
       id="enquiry-form"
       aria-labelledby="closing-cta-h2"
-      className="bg-gradient-to-b from-[#F4F8FF] to-[#EEF5FF] py-14 sm:py-18 lg:py-22 border-t border-slate-200/80 scroll-mt-20"
+      className="bg-white py-12 sm:py-16 scroll-mt-20"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
           {/* Closing CTA Copy */}
           <div className="lg:col-span-6">
             <Badge variant="brand" className="mb-3">
-              Section 13 · Closing CTA
+              Get Started
             </Badge>
             <h2
               id="closing-cta-h2"
-              className="text-2xl font-bold tracking-tight text-[#0B1220] sm:text-3xl lg:text-[34px] lg:leading-tight"
+              className="text-2xl font-bold tracking-tight text-[#0B1220] sm:text-3xl"
             >
               Looking for an HR Business Partner Who Understands Your Business?
             </h2>
 
-            <div className="mt-5 space-y-4 text-sm leading-relaxed text-slate-600 sm:text-base">
+            <div className="mt-4 space-y-3 text-sm leading-relaxed text-slate-600">
               <p>
                 People-related decisions have a direct influence on how
                 organisations perform, grow and manage change. Whether you need
@@ -54,7 +54,7 @@ export function ClosingAndEnquirySection() {
               </p>
             </div>
 
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
               <a
                 href="#enquiry-name"
                 className={cn(
@@ -76,51 +76,43 @@ export function ClosingAndEnquirySection() {
               </a>
             </div>
 
-            {/* Direct Contact Strip */}
-            <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EEF5FF] text-[#0066FF]">
-                  <Mail className="h-4 w-4" aria-hidden="true" />
-                </span>
-                <div className="min-w-0">
-                  <p className="text-xs font-medium text-slate-500">Email</p>
-                  <a
-                    href="mailto:business@vrouteshr.com"
-                    className="text-sm font-semibold text-[#0B1220] hover:text-[#0066FF] truncate block"
-                  >
-                    business@vrouteshr.com
-                  </a>
-                </div>
+            <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-[#F8FAFC] p-3.5">
+                <Mail
+                  className="h-4 w-4 shrink-0 text-[#0066FF]"
+                  aria-hidden="true"
+                />
+                <a
+                  href="mailto:business@vrouteshr.com"
+                  className="text-xs font-semibold text-[#0B1220] hover:text-[#0066FF] truncate sm:text-sm"
+                >
+                  business@vrouteshr.com
+                </a>
               </div>
-              <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EEF5FF] text-[#0066FF]">
-                  <Phone className="h-4 w-4" aria-hidden="true" />
-                </span>
-                <div>
-                  <p className="text-xs font-medium text-slate-500">Phone</p>
-                  <a
-                    href="tel:+919346443353"
-                    className="text-sm font-semibold text-[#0B1220] hover:text-[#0066FF]"
-                  >
-                    +91 934-644-3353
-                  </a>
-                </div>
+              <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-[#F8FAFC] p-3.5">
+                <Phone
+                  className="h-4 w-4 shrink-0 text-[#0066FF]"
+                  aria-hidden="true"
+                />
+                <a
+                  href="tel:+919346443353"
+                  className="text-xs font-semibold text-[#0B1220] hover:text-[#0066FF] sm:text-sm"
+                >
+                  +91 934-644-3353
+                </a>
               </div>
-              <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 sm:col-span-2">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EEF5FF] text-[#0066FF]">
-                  <MapPin className="h-4 w-4" aria-hidden="true" />
+              <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-[#F8FAFC] p-3.5 sm:col-span-2">
+                <MapPin
+                  className="h-4 w-4 shrink-0 text-[#0066FF]"
+                  aria-hidden="true"
+                />
+                <span className="text-xs font-semibold text-[#0B1220] sm:text-sm">
+                  Hyderabad – India &nbsp;|&nbsp; Toronto – Canada
                 </span>
-                <div>
-                  <p className="text-xs font-medium text-slate-500">Offices</p>
-                  <p className="text-sm font-semibold text-[#0B1220]">
-                    Hyderabad – India &nbsp;|&nbsp; Toronto – Canada
-                  </p>
-                </div>
               </div>
             </div>
           </div>
 
-          {/* Enquiry Form */}
           <div className="lg:col-span-6">
             <EnquiryForm />
           </div>

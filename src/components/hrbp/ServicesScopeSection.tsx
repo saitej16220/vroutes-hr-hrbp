@@ -1,6 +1,7 @@
 import React from "react";
-import { Layers } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Card } from "@/components/ui/card";
+import { Expander } from "@/components/ui/expander";
 import { SectionHeading } from "@/components/hrbp/SectionHeading";
 import { ServiceCardAccordion } from "@/components/hrbp/ServiceCardAccordion";
 import {
@@ -13,55 +14,61 @@ export function ServicesScopeSection() {
     <section
       id="services-scope"
       aria-labelledby="services-scope-h2"
-      className="bg-[#F4F8FF] py-14 sm:py-18 lg:py-22 border-y border-slate-200/70"
+      className="bg-white py-12 sm:py-16 border-b border-slate-200/70"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          eyebrow="Section 03 · What We Support Through HR Business Partnering"
-          id="services-scope-h2"
-          title="Our HR Business Partnering Services"
-          subtitle="Practical HR Support Across Business, Workforce and People Matters"
-          description="The scope of HR Business Partnering depends on the organisation's structure, workforce and business priorities. Our support can cover the following areas:"
-        />
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <SectionHeading
+            eyebrow="What We Support"
+            id="services-scope-h2"
+            title="Our HR Business Partnering Services"
+            subtitle="Practical HR Support Across Business, Workforce and People Matters"
+            description="The scope of HR Business Partnering depends on the organisation's structure, workforce and business priorities. Our support can cover the following areas:"
+          />
+          <a
+            href="#enquiry-form"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0066FF] hover:underline shrink-0"
+          >
+            Discuss scope
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
 
-        <div className="mt-10">
+        <div className="mt-8">
           <ServiceCardAccordion areas={HRBP_SERVICE_AREAS} />
         </div>
 
-        {/* Additional Advisory Areas */}
-        <div className="mt-14">
-          <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[#0066FF] shadow-xs border border-slate-200">
-              <Layers className="h-5 w-5" aria-hidden="true" />
-            </span>
-            <div>
-              <h3 className="text-xl font-bold text-[#0B1220] sm:text-2xl">
-                Additional Advisory Areas
-              </h3>
-              <p className="mt-0.5 text-sm text-slate-600">
-                Depending on the organisation&apos;s requirements and agreed
-                scope, HRBP engagements can also include:
-              </p>
+        {/* Additional Advisory Areas inside concise Expander */}
+        <Expander
+          label="View 6 additional advisory areas (Compensation, Budgets, Health & Due Diligence)"
+          openLabel="Hide additional advisory areas"
+          className="mt-6"
+        >
+          <div className="rounded-2xl border border-slate-200/80 bg-[#F4F8FF] p-5 sm:p-6">
+            <h3 className="text-base font-bold text-[#0B1220] sm:text-lg">
+              Additional Advisory Areas
+            </h3>
+            <p className="mt-1 text-xs text-slate-600 sm:text-sm">
+              Depending on the organisation&apos;s requirements and agreed scope,
+              HRBP engagements can also include:
+            </p>
+            <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {ADDITIONAL_ADVISORY_AREAS.map((item, idx) => (
+                <Card key={item.title} className="p-4 bg-white">
+                  <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-[#EEF5FF] text-[11px] font-bold text-[#0066FF]">
+                    0{idx + 1}
+                  </span>
+                  <p className="mt-2.5 text-sm font-bold text-[#0B1220]">
+                    {item.title}
+                  </p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                    {item.description}
+                  </p>
+                </Card>
+              ))}
             </div>
           </div>
-
-          <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {ADDITIONAL_ADVISORY_AREAS.map((item) => (
-              <Card
-                key={item.title}
-                className="p-6 bg-white hover:border-[#0AB5FF]/50 transition-colors"
-              >
-                <div className="h-1 w-10 rounded-full bg-gradient-to-r from-[#0066FF] to-[#38E1FF]" />
-                <p className="mt-4 text-base font-bold text-[#0B1220]">
-                  {item.title}
-                </p>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                  {item.description}
-                </p>
-              </Card>
-            ))}
-          </div>
-        </div>
+        </Expander>
       </div>
     </section>
   );

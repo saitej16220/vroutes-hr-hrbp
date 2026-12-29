@@ -1,14 +1,8 @@
 import React from "react";
-import {
-  Briefcase,
-  Building2,
-  Calendar,
-  CheckCircle2,
-  Globe,
-  TrendingUp,
-} from "lucide-react";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
+import { Expander } from "@/components/ui/expander";
 import { SectionHeading } from "@/components/hrbp/SectionHeading";
 import {
   CASE_STUDIES,
@@ -20,238 +14,160 @@ export function ExperienceAndCasesSection() {
     <section
       id="experience-context"
       aria-labelledby="experience-h2"
-      className="bg-[#F4F8FF] py-14 sm:py-18 lg:py-22 border-y border-slate-200/70"
+      className="bg-white py-12 sm:py-16 border-b border-slate-200/70"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
-          <div className="lg:col-span-6">
-            <SectionHeading
-              eyebrow="Section 11 · Experience and Business Context"
-              id="experience-h2"
-              title="Our Experience in Supporting Business and People Decisions"
-              subtitle="HR Expertise Across Different Business Environments"
-            />
-            <div className="mt-5 space-y-4 text-sm leading-relaxed text-slate-600 sm:text-base">
-              <p>
-                Effective HR Business Partnering requires an understanding of
-                how different organisations operate, manage their people and
-                address workforce challenges.
-              </p>
-              <p>
-                Our wider HR experience across industries and HR functions
-                helps us approach business and people-related requirements with
-                practical understanding.
-              </p>
-              <p className="font-medium text-[#0B1220]">
-                We believe HR recommendations should be practical, relevant to
-                the organisation and capable of being implemented within its
-                business environment.
-              </p>
-            </div>
-          </div>
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <SectionHeading
+            eyebrow="Experience & Business Context"
+            id="experience-h2"
+            title="Our Experience in Supporting Business and People Decisions"
+            subtitle="HR Expertise Across Different Business Environments"
+            description="Effective HR Business Partnering requires an understanding of how different organisations operate, manage their people and address workforce challenges. Our wider HR experience across industries and HR functions helps us approach business and people-related requirements with practical understanding."
+          />
+          <a
+            href="#enquiry-form"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0066FF] hover:underline shrink-0"
+          >
+            Discuss your context
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
 
-          <div className="lg:col-span-6">
-            <Card className="p-6 sm:p-8 bg-white">
-              <p className="text-base font-bold text-[#0B1220]">
-                Depending on the engagement, our experience can be applied to:
-              </p>
-              <ul className="mt-4 space-y-3">
-                {EXPERIENCE_APPLICATIONS.map((item) => (
-                  <li
-                    key={item}
-                    className="flex items-start gap-3 text-sm text-slate-700"
-                  >
-                    <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0 text-[#0066FF]"
-                      aria-hidden="true"
-                    />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </Card>
+        <p className="mt-4 text-sm font-medium text-[#0B1220]">
+          We believe HR recommendations should be practical, relevant to the
+          organisation and capable of being implemented within its business
+          environment.
+        </p>
+
+        {/* Application Chips */}
+        <div className="mt-5">
+          <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+            Depending on the engagement, our experience can be applied to:
+          </p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {EXPERIENCE_APPLICATIONS.map((item) => (
+              <span
+                key={item}
+                className="inline-flex items-center rounded-full border border-slate-200 bg-[#F8FAFC] px-3.5 py-1.5 text-xs font-medium text-[#0B1220]"
+              >
+                {item}
+              </span>
+            ))}
           </div>
         </div>
 
-        {/* Case Studies and Engagement Examples */}
-        <div id="case-studies" className="mt-14 scroll-mt-24">
-          <div className="max-w-3xl">
-            <Badge variant="brand" className="mb-3">
-              Case Studies &amp; Engagement Examples
-            </Badge>
-            <h3 className="text-xl font-bold text-[#0B1220] sm:text-2xl">
-              Case Studies and Engagement Examples
-            </h3>
-            <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
-              Where appropriate, Vroutes HR can showcase selected HR assignments
-              and anonymised case studies explaining the business challenge,
-              assessment, recommendations, implementation support and outcomes.
-            </p>
-            <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
-              Each case study should be based on actual work undertaken and
-              supported by verified information.
-            </p>
-          </div>
+        {/* Case Studies inside concise Expander (full content preserved in DOM) */}
+        <div id="case-studies" className="mt-8 scroll-mt-24">
+          <Expander
+            label="View Case Studies & Engagement Examples (Newwave & Quantspro)"
+            openLabel="Hide Case Studies"
+          >
+            <div className="rounded-2xl border border-slate-200 bg-[#F4F8FF] p-5 sm:p-6">
+              <h3 className="text-base font-bold text-[#0B1220] sm:text-lg">
+                Case Studies and Engagement Examples
+              </h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                Where appropriate, Vroutes HR can showcase selected HR
+                assignments and anonymised case studies explaining the business
+                challenge, assessment, recommendations, implementation support
+                and outcomes. Each case study should be based on actual work
+                undertaken and supported by verified information.
+              </p>
 
-          <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-2">
-            {CASE_STUDIES.map((cs) => (
-              <article key={cs.id} className="flex">
-                <Card className="flex flex-col justify-between p-6 sm:p-8 bg-white border-slate-200/90 hover:border-[#0066FF]/35 transition-colors w-full">
-                  <div>
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <Badge variant="cyan">{cs.number}</Badge>
-                      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500">
-                        <Calendar className="h-3.5 w-3.5 text-[#0066FF]" aria-hidden="true" />
-                        {cs.engagementPeriodLabel}: {cs.engagementPeriodValue}
-                      </span>
-                    </div>
-
-                    <p className="mt-4 text-lg font-bold leading-snug text-[#0B1220] sm:text-xl">
-                      {cs.title}
-                    </p>
-
-                    {/* Client Meta Chips */}
-                    <div className="mt-4 grid grid-cols-1 gap-2.5 rounded-xl border border-slate-100 bg-[#F8FAFC] p-4 sm:grid-cols-3">
-                      <div className="flex items-start gap-2">
-                        <Building2
-                          className="mt-0.5 h-4 w-4 shrink-0 text-[#0066FF]"
-                          aria-hidden="true"
-                        />
-                        <div>
-                          <p className="text-[11px] font-medium uppercase tracking-wider text-slate-500">
-                            Client
-                          </p>
-                          <p className="text-xs font-semibold text-[#0B1220]">
-                            {cs.client}
-                          </p>
+              <div className="mt-5 grid grid-cols-1 gap-6 lg:grid-cols-2">
+                {CASE_STUDIES.map((cs) => (
+                  <article key={cs.id} className="flex">
+                    <Card className="flex flex-col justify-between p-5 sm:p-6 bg-white w-full">
+                      <div>
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <Badge variant="cyan">{cs.number}</Badge>
+                          <span className="text-xs font-medium text-slate-500">
+                            {cs.engagementPeriodLabel}:{" "}
+                            {cs.engagementPeriodValue}
+                          </span>
                         </div>
-                      </div>
-                      <div className="flex items-start gap-2">
-                        <Briefcase
-                          className="mt-0.5 h-4 w-4 shrink-0 text-[#0066FF]"
-                          aria-hidden="true"
-                        />
-                        <div>
-                          <p className="text-[11px] font-medium uppercase tracking-wider text-slate-500">
-                            Industry
-                          </p>
-                          <p className="text-xs font-semibold text-[#0B1220]">
-                            {cs.industry}
-                          </p>
-                        </div>
-                      </div>
-                      <div className="flex items-start gap-2">
-                        <Globe
-                          className="mt-0.5 h-4 w-4 shrink-0 text-[#0066FF]"
-                          aria-hidden="true"
-                        />
-                        <div>
-                          <p className="text-[11px] font-medium uppercase tracking-wider text-slate-500">
-                            Business Presence
-                          </p>
-                          <p className="text-xs font-semibold text-[#0B1220]">
-                            {cs.businessPresence}
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Understanding the Challenge */}
-                    <div className="mt-6">
-                      <p className="text-sm font-bold text-[#0066FF] uppercase tracking-wide">
-                        {cs.understandingTitle}
-                      </p>
-                      <div className="mt-2 space-y-2.5 text-sm leading-relaxed text-slate-600">
-                        {cs.understandingParagraphs.map((p) => (
-                          <p key={p}>{p}</p>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* How Vroutes HR Approached It */}
-                    <div className="mt-6">
-                      <p className="text-sm font-bold text-[#0066FF] uppercase tracking-wide">
-                        {cs.approachTitle}
-                      </p>
-                      <div className="mt-2 space-y-2.5 text-sm leading-relaxed text-slate-600">
-                        {cs.approachIntro.map((p) => (
-                          <p key={p}>{p}</p>
-                        ))}
-                      </div>
-                      <ul className="mt-3 space-y-2">
-                        {cs.approachBullets.map((b) => (
-                          <li
-                            key={b}
-                            className="flex items-start gap-2 text-sm text-slate-700"
-                          >
-                            <CheckCircle2
-                              className="mt-0.5 h-4 w-4 shrink-0 text-[#0066FF]"
-                              aria-hidden="true"
-                            />
-                            <span>{b}</span>
-                          </li>
-                        ))}
-                      </ul>
-                      {cs.approachNote && (
-                        <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                          {cs.approachNote}
+                        <p className="mt-3 text-base font-bold leading-snug text-[#0B1220]">
+                          {cs.title}
                         </p>
-                      )}
-                    </div>
+                        <p className="mt-2 text-xs text-slate-600">
+                          <strong>Client:</strong> {cs.client} ·{" "}
+                          <strong>Industry:</strong> {cs.industry} ·{" "}
+                          <strong>Presence:</strong> {cs.businessPresence}
+                        </p>
 
-                    {/* Follow Up / Developing Framework */}
-                    <div className="mt-6">
-                      <p className="text-sm font-bold text-[#0066FF] uppercase tracking-wide">
-                        {cs.followUpTitle}
-                      </p>
-                      <div className="mt-2 space-y-2.5 text-sm leading-relaxed text-slate-600">
-                        {cs.followUpParagraphs.map((p) => (
-                          <p key={p}>{p}</p>
-                        ))}
-                      </div>
-                      {cs.followUpBullets && (
-                        <ul className="mt-3 space-y-2">
-                          {cs.followUpBullets.map((b) => (
-                            <li
-                              key={b}
-                              className="flex items-start gap-2 text-sm text-slate-700"
-                            >
-                              <CheckCircle2
-                                className="mt-0.5 h-4 w-4 shrink-0 text-[#0AB5FF]"
-                                aria-hidden="true"
-                              />
-                              <span>{b}</span>
-                            </li>
+                        <div className="mt-4 space-y-2 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                          <p className="font-bold text-[#0066FF] uppercase">
+                            {cs.understandingTitle}
+                          </p>
+                          {cs.understandingParagraphs.map((p) => (
+                            <p key={p}>{p}</p>
                           ))}
-                        </ul>
-                      )}
-                    </div>
-                  </div>
+                        </div>
 
-                  {/* The Outcome */}
-                  <div className="mt-6 rounded-xl border border-[#0066FF]/20 bg-[#EEF5FF]/70 p-5">
-                    <div className="flex items-center gap-2">
-                      <TrendingUp
-                        className="h-4 w-4 text-[#0066FF]"
-                        aria-hidden="true"
-                      />
-                      <p className="text-sm font-bold text-[#0B1220] uppercase tracking-wide">
-                        {cs.outcomeTitle}
-                      </p>
-                    </div>
-                    <div className="mt-2.5 space-y-2 text-sm leading-relaxed text-slate-700">
-                      {cs.outcomeParagraphs.map((p) => (
-                        <p key={p}>{p}</p>
-                      ))}
-                    </div>
-                    <p className="mt-3 border-t border-[#0066FF]/15 pt-3 text-sm font-medium leading-relaxed text-[#0B1220]">
-                      {cs.largerImpact}
-                    </p>
-                  </div>
-                </Card>
-              </article>
-            ))}
-          </div>
+                        <div className="mt-4 space-y-2 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                          <p className="font-bold text-[#0066FF] uppercase">
+                            {cs.approachTitle}
+                          </p>
+                          {cs.approachIntro.map((p) => (
+                            <p key={p}>{p}</p>
+                          ))}
+                          <ul className="space-y-1.5 pt-1">
+                            {cs.approachBullets.map((b) => (
+                              <li key={b} className="flex items-start gap-2">
+                                <CheckCircle2
+                                  className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0066FF]"
+                                  aria-hidden="true"
+                                />
+                                <span>{b}</span>
+                              </li>
+                            ))}
+                          </ul>
+                          {cs.approachNote && <p>{cs.approachNote}</p>}
+                        </div>
+
+                        <div className="mt-4 space-y-2 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                          <p className="font-bold text-[#0066FF] uppercase">
+                            {cs.followUpTitle}
+                          </p>
+                          {cs.followUpParagraphs.map((p) => (
+                            <p key={p}>{p}</p>
+                          ))}
+                          {cs.followUpBullets && (
+                            <ul className="space-y-1.5 pt-1">
+                              {cs.followUpBullets.map((b) => (
+                                <li key={b} className="flex items-start gap-2">
+                                  <CheckCircle2
+                                    className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0AB5FF]"
+                                    aria-hidden="true"
+                                  />
+                                  <span>{b}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="mt-5 rounded-xl border border-[#0066FF]/20 bg-[#EEF5FF]/70 p-4 text-xs leading-relaxed text-slate-700 sm:text-sm">
+                        <p className="font-bold text-[#0B1220] uppercase">
+                          {cs.outcomeTitle}
+                        </p>
+                        {cs.outcomeParagraphs.map((p) => (
+                          <p key={p} className="mt-1.5">
+                            {p}
+                          </p>
+                        ))}
+                        <p className="mt-2 border-t border-[#0066FF]/15 pt-2 font-medium text-[#0B1220]">
+                          {cs.largerImpact}
+                        </p>
+                      </div>
+                    </Card>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </Expander>
         </div>
       </div>
     </section>

@@ -1,10 +1,10 @@
 import React from "react";
 import { SiteHeader } from "@/components/hrbp/SiteHeader";
 import { HeroSection } from "@/components/hrbp/HeroSection";
+import { ProblemStripSection } from "@/components/hrbp/ProblemStripSection";
 import { UnderstandingSection } from "@/components/hrbp/UnderstandingSection";
 import { ServicesScopeSection } from "@/components/hrbp/ServicesScopeSection";
 import { BusinessValueSection } from "@/components/hrbp/BusinessValueSection";
-import { CTABand } from "@/components/hrbp/CTABand";
 import { ProcessStepsSection } from "@/components/hrbp/ProcessStepsSection";
 import { DeliveryModelsSection } from "@/components/hrbp/DeliveryModelsSection";
 import { WhoCanBenefitSection } from "@/components/hrbp/WhoCanBenefitSection";
@@ -83,54 +83,46 @@ export function HrbpServicePage() {
       <SiteHeader />
 
       <main className="flex-1">
-        {/* Section 01 – Hero Banner */}
+        {/* 1. Hero */}
         <HeroSection />
 
-        {/* Section 02 – Understanding HR Business Partnering */}
+        {/* 2. Problem Strip (Flowset-style 3 problem -> fix cards) */}
+        <ProblemStripSection />
+
+        {/* 3. What HRBP Does */}
         <UnderstandingSection />
 
-        {/* Section 03 – What We Support Through HR Business Partnering */}
+        {/* 4. Services (8 numbered cards with accordion details) */}
         <ServicesScopeSection />
 
-        {/* Section 04 – Business Value and HRBP Deliverables */}
+        {/* 5. Value & Deliverables */}
         <BusinessValueSection />
 
-        {/* Mid-page Strategic CTA Band */}
-        <CTABand
-          eyebrow="Practical HRBP Support"
-          heading="Align People Decisions With Business Priorities"
-          description="Whether you need support with workforce planning, performance management, manager advisory or organisational clarity, we structure HRBP support around your business needs."
-          primaryLabel="Discuss Your HR Requirements"
-          primaryHref="#enquiry-form"
-          secondaryLabel="Request an HR Assessment"
-          secondaryHref="#hr-assessment"
-        />
-
-        {/* Section 05 – How Our HRBP Engagement Works */}
+        {/* 6. Process (5 numbered steps + governance/review expanders) */}
         <ProcessStepsSection />
 
-        {/* Section 06 – HRBP Delivery and Engagement Models */}
+        {/* 7. Delivery & Engagement Models */}
         <DeliveryModelsSection />
 
-        {/* Section 07 – Who Can Benefit From HRBP Services? */}
+        {/* 8. Who Benefits */}
         <WhoCanBenefitSection />
 
-        {/* Section 08 – HR Business Partnering vs Other HR Services */}
+        {/* 9. Comparison Table */}
         <ComparisonTableSection />
 
-        {/* Section 09 – Why Work With Vroutes HR? */}
+        {/* 10. Why Vroutes */}
         <WhyVroutesSection />
 
-        {/* Section 10 – HRBP Assessment and Consulting */}
+        {/* 11. Assessment CTA Band */}
         <AssessmentSection />
 
-        {/* Section 11 – Experience and Business Context + Case Studies */}
+        {/* 12. Experience & Case Studies */}
         <ExperienceAndCasesSection />
 
-        {/* Section 12 – Frequently Asked Questions (All 18 FAQs) */}
+        {/* 13. FAQ (ONE accordion, 18 Q&A) */}
         <FAQAccordion />
 
-        {/* Section 13 – Closing CTA + Enquiry Form */}
+        {/* 14. Closing CTA + Enquiry Form */}
         <ClosingAndEnquirySection />
       </main>
 
